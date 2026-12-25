@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-extraction-toolkit"
+version = "0.1.0"
+description = "A small, configurable toolkit for extracting structured data from public web pages."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary - no license granted yet" }
+dependencies = [
+  "httpx>=0.27,<1.0",
+  "beautifulsoup4>=4.12,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+  "ruff>=0.5,<1.0",
+]
+
+[project.scripts]
+detk = "data_extraction_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
