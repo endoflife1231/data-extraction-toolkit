@@ -13,6 +13,19 @@ def test_export_json_roundtrip(tmp_path):
     assert json.loads(path.read_text(encoding="utf-8")) == records
 
 
+def test_export_json_writes_raw_utf8_cyrillic(tmp_path):
+    # Regression: JSON must be written with ensure_ascii=False so Cyrillic
+    # characters are stored as raw UTF-8, not escaped as \uXXXX sequences.
+    records = [{"name": "Товар", "note": "Привет мир"}]
+    path = export_records(records, tmp_path / "out.json")
+
+    raw = path.read_bytes()
+    assert b"\\u" not in raw  # no \uXXXX escape sequences anywhere in the file
+    assert "Товар".encode() in raw
+    assert "Привет мир".encode() in raw
+    assert json.loads(raw.decode("utf-8")) == records
+
+
 def test_export_csv_writes_header_and_rows(tmp_path):
     records = [{"a": "1", "b": "2"}, {"a": "3", "b": "4"}]
     path = export_records(records, tmp_path / "out.csv")
