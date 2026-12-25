@@ -1,0 +1,18 @@
+{
+  "url": "https://example.com/products",
+  "items_selector": "article.product",
+  "fields": {
+    "name": {
+      "selector": "h2 a",
+      "attribute": "text"
+    },
+    "url": {
+      "selector": "h2 a",
+      "attribute": "href"
+    },
+    "price": {
+      "selector": ".price",
+      "attribute": "text"
+    }
+  }
+}
