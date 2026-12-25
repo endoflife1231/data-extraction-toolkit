@@ -24,9 +24,15 @@ def export_records(records: list[dict[str, Any]], output_path: str | Path) -> Pa
             encoding="utf-8",
         )
     elif suffix == ".csv":
-        fieldnames = list(records[0].keys()) if records else []
+        # Collect keys across all records (insertion order) so rows with extra
+        # or missing fields do not crash the export.
+        fieldnames: list[str] = []
+        for record in records:
+            for key in record:
+                if key not in fieldnames:
+                    fieldnames.append(key)
         with path.open("w", newline="", encoding="utf-8-sig") as file:
-            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer = csv.DictWriter(file, fieldnames=fieldnames, restval="")
             if fieldnames:
                 writer.writeheader()
                 writer.writerows(records)
